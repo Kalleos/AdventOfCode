@@ -1,6 +1,8 @@
-def parse_input(filename: str):
+def parse_input(filename: str) -> list[str]:
+    lines = []
     with open(filename) as file:
         lines = file.read().splitlines()
+    return lines
 
 
 def solve(filename: str):

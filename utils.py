@@ -15,3 +15,13 @@ def get_dimensions(matrix):
 
 def find_all_in_matrix(matrix, c):
     return [(i, j) for i in range(len(matrix)) for j in range(len(matrix[0])) if matrix[i][j] == c]
+
+
+def read_matrix(filename: str) -> tuple[list[list[str]], int, int]:
+    matrix = []
+    with open(filename) as file:
+        for line in file.read().splitlines():
+            matrix.append(list(line))
+    n = len(matrix)
+    m = 0 if n == 0 else len(matrix[0])
+    return matrix, n, m
