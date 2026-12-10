@@ -25,3 +25,9 @@ def read_matrix(filename: str) -> tuple[list[list[str]], int, int]:
     n = len(matrix)
     m = 0 if n == 0 else len(matrix[0])
     return matrix, n, m
+
+
+def read_matrices(filename: str) -> list[list[list[str]]]:
+    with open(filename) as file:
+        matrix_strs = file.read().split("\n\n")
+        return [[list(line) for line in matrix_str.split("\n")] for matrix_str in matrix_strs]
